@@ -39,9 +39,18 @@ RSpec.describe Hoozuki do
 
     context 'with escape sequences' do
       it 'matches escaped metacharacters', chapter: 10 do
-        expect(described_class.new('a\*b').match?('a*b')).to be(true)
-        expect(described_class.new('a\|b').match?('a|b')).to be(true)
-        expect(described_class.new('\(hello\)').match?('(hello)')).to be(true)
+        star = described_class.new('a\*b')
+        expect(star.match?('a*b')).to be(true)
+        expect(star.match?('ab')).to be(false)
+
+        pipe = described_class.new('a\|b')
+        expect(pipe.match?('a|b')).to be(true)
+        expect(pipe.match?('a')).to be(false)
+        expect(pipe.match?('b')).to be(false)
+
+        parentheses = described_class.new('\(hello\)')
+        expect(parentheses.match?('(hello)')).to be(true)
+        expect(parentheses.match?('hello')).to be(false)
       end
 
       it 'matches an escaped backslash' do
